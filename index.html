@@ -934,7 +934,314 @@
       line-height: 0;
     }
 
+    /* ─── HERO TRUST LINE ─── */
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.75rem;
+      list-style: none;
+      margin-top: calc(-60px + 1.75rem);
+      margin-bottom: 60px;
+    }
+    .hero-trust li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(215,225,255,0.88);
+    }
+    .hero-trust svg { width: 16px; height: 16px; stroke: #7ba7ff; flex-shrink: 0; }
+
+    /* ─── CALLOUTS (Challenge / Why It Matters) ─── */
+    .callout {
+      margin-top: 2rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 3px solid var(--brand-accent-2);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: var(--panel-alt);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+    .callout strong { color: var(--text-primary); font-family: var(--font-display); }
+    .callout-actions { margin-top: 1.5rem; }
+    .callout-dark {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 3rem;
+      background: rgba(255,255,255,0.05);
+      border-color: var(--brand-accent-2);
+      color: rgba(200,215,255,0.85);
+    }
+    .callout-dark strong { color: #ffffff; }
+    .callout-dark .btn { white-space: nowrap; }
+
+    /* ─── PRODUCT CARD EXTRAS ─── */
+    .product-apps {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      padding-top: 0.875rem;
+      border-top: 1px solid var(--border);
+    }
+    .product-apps strong { color: var(--text-primary); font-weight: 600; }
+    .product-card p.product-apps { flex: 0; }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--brand-accent);
+      transition: gap 0.2s var(--ease-out), color 0.2s;
+    }
+    .text-link svg { width: 16px; height: 16px; stroke: currentColor; }
+    .text-link:hover { gap: 0.625rem; color: #162f7a; }
+
+    /* ─── APPLICATIONS ─── */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+    .app-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: box-shadow 0.26s var(--ease-out), border-color 0.26s var(--ease-out), transform 0.26s var(--ease-out);
+    }
+    .app-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .app-icon {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-accent-muted);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .app-icon svg { width: 22px; height: 22px; stroke: var(--brand-accent); }
+    .app-card h3 { font-size: 1.0625rem; color: var(--text-primary); }
+    .app-row { font-size: 0.875rem; line-height: 1.65; color: var(--text-secondary); }
+    .app-row + .app-row { padding-top: 1rem; border-top: 1px dashed var(--border-strong); }
+    .app-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .app-label-challenge { color: var(--brand-accent-2); }
+    .app-label-approach { color: var(--brand-accent); }
+    .apps-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+    .apps-note {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 70ch;
+    }
+
+    /* ─── SENSOR SELECTION QUESTIONS ─── */
+    .select-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .select-intro { position: sticky; top: 7rem; }
+    .help-box {
+      margin-top: 2rem;
+      padding: 1.75rem;
+      border-radius: var(--radius-md);
+      background: var(--brand-accent);
+      color: rgba(225,233,255,0.9);
+    }
+    .help-box h3 { color: #ffffff; font-size: 1.125rem; margin-bottom: 0.5rem; }
+    .help-box p { font-size: 0.9375rem; line-height: 1.65; margin-bottom: 1.25rem; }
+    .help-box .btn { background: #ffffff; color: var(--brand-accent); }
+    .help-box .btn:hover { background: #e6ecff; transform: translateY(-1px); }
+    .question-list { list-style: none; counter-reset: q; }
+    .question-item {
+      counter-increment: q;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .question-item:first-child { padding-top: 0; }
+    .question-item:last-child { border-bottom: none; }
+    .question-item::before {
+      content: counter(q, decimal-leading-zero);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--brand-accent);
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .question-item h3 { font-size: 1.0625rem; margin-bottom: 0.375rem; color: var(--text-primary); }
+    .question-item p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
+
+    /* ─── TECHNICAL RESOURCES ─── */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .resource-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.26s var(--ease-out), border-color 0.26s var(--ease-out), transform 0.26s var(--ease-out);
+    }
+    .resource-card::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--brand-accent-2), var(--brand-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+    .resource-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .resource-card:hover::after { transform: scaleX(1); }
+    .resource-icon svg { width: 28px; height: 28px; stroke: var(--brand-accent); }
+    .resource-card h3 { font-size: 1rem; color: var(--text-primary); }
+    .resource-card p { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; }
+    .section-cta { margin-top: 2.5rem; }
+
+    /* ─── FAQ ─── */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .faq-list { border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.375rem 0;
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: color 0.2s;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary:hover { color: var(--brand-accent); }
+    .faq-item summary:focus-visible { outline: 2.5px solid var(--brand-accent); outline-offset: 3px; }
+    .faq-toggle {
+      position: relative;
+      width: 28px; height: 28px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .faq-toggle::before,
+    .faq-toggle::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 10px; height: 1.5px;
+      background: var(--brand-accent);
+      transform: translate(-50%, -50%);
+      transition: transform 0.25s var(--ease-out), background 0.2s;
+    }
+    .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+    .faq-item[open] .faq-toggle { background: var(--brand-accent); border-color: var(--brand-accent); }
+    .faq-item[open] .faq-toggle::before,
+    .faq-item[open] .faq-toggle::after { background: #fff; }
+    .faq-item[open] .faq-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+    .faq-item p {
+      padding: 0 3rem 1.5rem 0;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    /* ─── FINAL CTA ─── */
+    #final-cta {
+      overflow: hidden;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 50% 70% at 50% 120%, rgba(237,27,68,0.22), transparent 70%),
+        radial-gradient(ellipse 60% 60% at 50% -20%, rgba(80,120,240,0.25), transparent 70%),
+        #0d1d4a;
+    }
+    #final-cta h2 { color: #ffffff; max-width: 22ch; margin: 0 auto 1.25rem; font-size: clamp(1.9rem, 4vw, 2.75rem); }
+    #final-cta .section-lede { margin: 0 auto; }
+    .final-lead {
+      margin: 1.5rem 0 2rem;
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .final-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .final-tagline {
+      margin-top: 3.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(160,185,255,0.6);
+    }
+
+    /* ─── Form extras ─── */
+    .form-subhead { font-size: 1.125rem; color: var(--text-primary); margin-bottom: 1.5rem; }
+
     /* ─── Responsive ─── */
+    @media (max-width: 1050px) {
+      .apps-grid { grid-template-columns: 1fr 1fr; }
+      .resources-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 900px) {
+      .select-layout,
+      .faq-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .select-intro { position: static; }
+      .apps-footer { flex-direction: column; align-items: flex-start; }
+      .callout-dark { grid-template-columns: 1fr; gap: 1.25rem; }
+    }
+    @media (max-width: 640px) {
+      .apps-grid,
+      .resources-grid { grid-template-columns: 1fr; }
+      .hero-trust { flex-direction: column; }
+      .faq-item p { padding-right: 0; }
+      .final-actions { flex-direction: column; align-items: stretch; }
+    }
+
     @media (max-width: 900px) {
       .audience-grid,
       .split-band,
@@ -1389,10 +1696,9 @@
       <div class="page-hero-scrim" aria-hidden="true"></div>
       <div class="page-hero-content container">
         <div class="page-hero-inner">
-          <p class="page-hero-kicker">Eltec Instruments · Founded 1969 · Made in the USA</p>
+          <p class="page-hero-kicker">Precision Infrared Sensing | Engineered in the USA</p>
           <h1>
-            Precision <span class="hero-accent">Infrared Sensing,</span><br>
-            Engineered in the USA
+            Solving Complex Sensing Challenges Starts With the <span class="hero-accent">Right Infrared Technology.</span>
           </h1>
           <div class="hero-body">
             <p>When standard sensors fall short, your application needs more than a component. It needs the right sensing technology, thoughtful engineering, and a solution designed around your operating requirements.</p>
@@ -1400,8 +1706,13 @@
           </div>
           <div class="page-hero-actions">
             <a href="#application-form" class="btn btn-primary">Discuss Your Application</a>
-            <a href="#products-overview" class="btn btn-ghost-white">View Products</a>
+            <a href="#products-overview" class="btn btn-ghost-white">Explore IR Sensing Solutions</a>
           </div>
+          <ul class="hero-trust">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>50+ Years of Expertise</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Custom OEM Solutions</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>US-Based Manufacturing</li>
+          </ul>
         </div>
       </div>
       <div class="hero-scroll-cue" aria-hidden="true">
@@ -1469,8 +1780,12 @@
               </div>
               <div class="audience-card reveal reveal-delay-4">
                 <h4>Complex OEM Integration</h4>
-                <p> Combining detectors, optical filters, signal conditioning, and mechanical packaging can increase engineering effort and development time.</p>
+                <p>Combining detectors, optical filters, signal conditioning, and mechanical packaging can increase engineering effort and development time.</p>
               </div>
+            </div>
+            <p class="callout reveal"><strong>The Challenge:</strong> Your system needs a sensing solution matched to the physical conditions, signal characteristics, and performance requirements of its intended application.</p>
+            <div class="callout-actions reveal">
+              <a href="#application-form" class="btn btn-primary">Discuss Your Technical Challenge</a>
             </div>
           </div>
           <div class="audience-right reveal reveal-delay-2">
@@ -1500,7 +1815,7 @@
               </svg>
             </div>
             <div class="pain-body">
-              <span class="pain-step">Step 01 · Input</span>
+              <span class="pain-step">01</span>
               <h4>Infrared Energy Reaches the Detector</h4>
               <p>Radiation from the target passes through the detector's optical window or filter.</p>
             </div>
@@ -1514,7 +1829,7 @@
               </svg>
             </div>
             <div class="pain-body">
-              <span class="pain-step">Step 02 · Sense</span>
+              <span class="pain-step">02</span>
               <h4>The Sensing Element Responds</h4>
               <p>A pyroelectric material, such as lithium tantalate, produces an electrical response when its temperature changes due to absorbed infrared energy.</p>
             </div>
@@ -1526,7 +1841,7 @@
               </svg>
             </div>
             <div class="pain-body">
-              <span class="pain-step">Step 03 · Process</span>
+              <span class="pain-step">03</span>
               <h4>The Signal Is Processed</h4>
               <p>Appropriate electronics amplify or condition the detector output for the application.</p>
             </div>
@@ -1539,12 +1854,16 @@
               </svg>
             </div>
             <div class="pain-body">
-              <span class="pain-step">Step 04 · Output</span>
+              <span class="pain-step">04</span>
               <h4>The System Uses the Information</h4>
               <p>The processed signal can support gas analysis, flame monitoring, motion detection, laser measurement, and other sensing functions.</p>
             </div>
           </li>
         </ol>
+        <div class="callout callout-dark reveal">
+          <p><strong>Why It Matters:</strong> Detector selection is only one part of system performance. Optical filtering, signal frequency, sensing-element configuration, electronics, and environmental conditions all influence the final result.</p>
+          <a href="#products-overview" class="btn btn-ghost-white">Explore Pyroelectric Detector Technology</a>
+        </div>
       </div>
     </section>
 
@@ -1571,30 +1890,38 @@
             <span class="product-number">01</span>
             <h3>Precision Pyroelectric IR Detectors</h3>
             <p>Designed for instrumentation and sensing systems that require the detection of changing infrared radiation.</p>
+            <p class="product-apps"><strong>Suitable applications:</strong> Gas analysis, flame detection, laser monitoring, medical gas monitoring, and industrial instrumentation.</p>
+            <a href="#application-form" class="text-link">Explore Pyroelectric Detectors <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="product-card reveal reveal-delay-2">
             <div class="product-img-wrap">
-              <img src="assets/IR-EYE PIR Intrusion Detector.webp" alt="Range of precision pyroelectric infrared detector products in various package configurations" loading="lazy">
+              <img src="assets/IR-EYE PIR Intrusion Detector.webp" alt="IR-EYE PIR detection product" loading="lazy">
             </div>
             <span class="product-number">02</span>
             <h3>IR-EYE™ PIR Detection Solutions</h3>
             <p>Passive infrared detection technology for applications that require reliable identification of changing infrared signals associated with people, vehicles, or other targets.</p>
+            <p class="product-apps"><strong>Suitable applications:</strong> Perimeter security, intrusion detection, people detection, lighting control, and robotics.</p>
+            <a href="#application-form" class="text-link">Explore IR-EYE™ Solutions <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="product-card reveal reveal-delay-3">
             <div class="product-img-wrap">
-              <img src="assets/High-Megohm Resistors.webp" alt="Range of precision pyroelectric infrared detector products in various package configurations" loading="lazy">
+              <img src="assets/High-Megohm Resistors.webp" alt="High-megohm resistor components" loading="lazy">
             </div>
             <span class="product-number">03</span>
             <h3>High-Megohm Resistors</h3>
             <p>Specialized high-value resistors and impedance converters for electronic circuits where leakage, capacitance, noise, and stability are important design considerations.</p>
+            <p class="product-apps"><strong>Suitable applications:</strong> High-impedance sensing circuits and specialized instrumentation electronics.</p>
+            <a href="#application-form" class="text-link">Explore Resistors <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
           <div class="product-card reveal reveal-delay-4">
             <div class="product-img-wrap">
-              <img src="assets/IR Sensing Subassemblies.webp" alt="Range of precision pyroelectric infrared detector products in various package configurations" loading="lazy">
+              <img src="assets/IR Sensing Subassemblies.webp" alt="Custom IR sensing subassembly" loading="lazy">
             </div>
             <span class="product-number">04</span>
             <h3>Custom IR Sensing Subassemblies</h3>
             <p>Integrated sensing assemblies that bring together selected detectors, optical filters, electronics, and mechanical packaging to support specific OEM requirements.</p>
+            <p class="product-apps"><strong>Suitable applications:</strong> Industrial monitoring, transportation systems, security equipment, medical instruments, and specialized sensing products.</p>
+            <a href="#application-form" class="text-link">Discuss a Custom Solution <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
       </div>
@@ -1602,8 +1929,73 @@
 
     
 
+    <!-- ── APPLICATIONS ── -->
+    <section class="section" id="applications" aria-labelledby="h-applications">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker reveal">Application-Based Problem Solving</span>
+          <h2 id="h-applications" class="section-heading reveal reveal-delay-1">Different Applications. Different Sensing Challenges.</h2>
+          <p class="section-lede reveal reveal-delay-2">The most effective sensing solution begins with understanding what your system must detect and the conditions under which it must operate.</p>
+        </div>
+        <div class="apps-grid">
+          <article class="app-card reveal reveal-delay-1">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="7" r="2"/><circle cx="15" cy="15" r="4"/><circle cx="6" cy="17" r="1.5"/></svg>
+            </div>
+            <h3>Gas Detection and Monitoring</h3>
+            <p class="app-row"><span class="app-label app-label-challenge">The challenge</span>Measuring gas concentration accurately requires a detector and optical configuration suited to the target gas's infrared absorption characteristics.</p>
+            <p class="app-row"><span class="app-label app-label-approach">The approach</span>Evaluate the appropriate wavelength, optical filter, detector configuration, signal-processing requirements, and measurement conditions for the intended gas-analysis system.</p>
+          </article>
+          <article class="app-card reveal reveal-delay-2">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-6.2-4.4-8.2-.4 2-1.4 3.2-2.6 3.8.3-3.3-1.2-6.4-4-8.8.3 3.6-1.5 5.6-2.8 7.2C4 10.8 5 13 5 15.2 5 19.2 8 22 12 22z"/></svg>
+            </div>
+            <h3>Flame Detection and Fire Safety Systems</h3>
+            <p class="app-row"><span class="app-label app-label-challenge">The challenge</span>Flame-monitoring equipment must distinguish relevant flame-related signals from background interference and other sources of unwanted signals.</p>
+            <p class="app-row"><span class="app-label app-label-approach">The approach</span>Select a detector with appropriate spectral response and frequency characteristics for the flame signature, together with suitable signal conditioning.</p>
+          </article>
+          <article class="app-card reveal reveal-delay-3">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V4a2 2 0 10-4 0v10.76a4 4 0 104 0z"/></svg>
+            </div>
+            <h3>Industrial Temperature and Hot-Surface Monitoring</h3>
+            <p class="app-row"><span class="app-label app-label-challenge">The challenge</span>Measuring temperature without physical contact can be difficult when equipment is moving, inaccessible, or operating at elevated temperatures.</p>
+            <p class="app-row"><span class="app-label app-label-approach">The approach</span>Assess the target's infrared emission, measurement geometry, wavelength requirements, and detector response to develop an appropriate non-contact sensing configuration.</p>
+          </article>
+          <article class="app-card reveal reveal-delay-1">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Security and Perimeter Monitoring</h3>
+            <p class="app-row"><span class="app-label app-label-challenge">The challenge</span>Detecting people or vehicles over distance requires attention to target size, field of view, environmental variation, and unwanted triggers.</p>
+            <p class="app-row"><span class="app-label app-label-approach">The approach</span>Evaluate the detection range, optical configuration, target movement, environmental conditions, and system-level processing requirements.</p>
+          </article>
+          <article class="app-card reveal reveal-delay-2">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h12"/><path d="M14 8l4 4-4 4"/><path d="M21 5v14"/></svg>
+            </div>
+            <h3>Laser and Optical Measurement</h3>
+            <p class="app-row"><span class="app-label app-label-challenge">The challenge</span>Measuring pulsed or modulated optical radiation requires a detector capable of responding appropriately to the wavelength, signal intensity, and pulse characteristics.</p>
+            <p class="app-row"><span class="app-label app-label-approach">The approach</span>Match the detector's spectral response, active area, thermal design, and electronics to the optical measurement requirements.</p>
+          </article>
+          <article class="app-card reveal reveal-delay-3">
+            <div class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 13h3l1.5-3 3 6 1.5-3h3"/></svg>
+            </div>
+            <h3>Medical Gas and Instrumentation Systems</h3>
+            <p class="app-row"><span class="app-label app-label-challenge">The challenge</span>Medical instrumentation requires sensing components that meet the technical requirements of the intended measurement system.</p>
+            <p class="app-row"><span class="app-label app-label-approach">The approach</span>Evaluate the required wavelength selectivity, signal-to-noise performance, response characteristics, packaging, and integration needs.</p>
+          </article>
+        </div>
+        <div class="apps-footer reveal">
+          <p class="apps-note">Final detector and system selection depends on the specific application requirements. Component selection alone does not establish system-level safety or regulatory compliance.</p>
+          <a href="#application-form" class="btn btn-primary">Find a Solution for Your Application</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── CUSTOM SOLUTIONS ── -->
-    <section class="section" id="custom-solutions" aria-labelledby="h-custom-solutions">
+    <section class="section section-alt" id="custom-solutions" aria-labelledby="h-custom-solutions">
       <div class="container">
         <div class="split-band">
           <div class="split-image-col reveal">
@@ -1634,7 +2026,7 @@
 
             </div>
             <div class="reveal reveal-delay-3" style="margin-top: 0.5rem;">
-              <a href="#application-form" class="btn btn-primary">Discuss Your Application</a>
+              <a href="#application-form" class="btn btn-primary">Discuss a Custom IR Assembly</a>
             </div>
           </div>
         </div>
@@ -1642,7 +2034,7 @@
     </section>
 
     <!-- ── WHY ELTEC ── -->
-    <section class="section section-alt" id="why-eltec" aria-labelledby="h-why-eltec">
+    <section class="section" id="why-eltec" aria-labelledby="h-why-eltec">
       <div class="container">
         <div class="why-layout">
           <div class="why-image reveal">
@@ -1689,6 +2081,9 @@
                 </div>
               </div>
             </div>
+            <div class="callout-actions reveal">
+              <a href="#application-form" class="btn btn-primary">Talk to an IR Sensing Specialist</a>
+            </div>
           </div>
         </div>
       </div>
@@ -1718,13 +2113,99 @@
       </div>
     </section>
 
+    <!-- ── SENSOR SELECTION ── -->
+    <section class="section section-alt" id="sensor-selection" aria-labelledby="h-sensor-selection">
+      <div class="container">
+        <div class="select-layout">
+          <div class="select-intro">
+            <span class="kicker reveal">Technical Education</span>
+            <h2 id="h-sensor-selection" class="section-heading reveal reveal-delay-1">Better Sensor Selection Starts With Better Questions</h2>
+            <p class="section-lede reveal reveal-delay-2">Choosing an infrared detector involves more than comparing part numbers. Consider these questions before selecting a component.</p>
+            <div class="help-box reveal reveal-delay-3">
+              <h3>Need help evaluating these parameters?</h3>
+              <p>Eltec can help you identify the relevant technical considerations for your application.</p>
+              <a href="#application-form" class="btn">Request Technical Guidance</a>
+            </div>
+          </div>
+          <ol class="question-list">
+            <li class="question-item reveal">
+              <div>
+                <h3>What do you need to detect?</h3>
+                <p>Identify whether the application involves gas absorption, flame flicker, changing infrared radiation, laser pulses, motion, or another measurable signal.</p>
+              </div>
+            </li>
+            <li class="question-item reveal">
+              <div>
+                <h3>Which wavelengths matter?</h3>
+                <p>Determine whether the application requires broadband response or a specific spectral region supported by an appropriate optical filter.</p>
+              </div>
+            </li>
+            <li class="question-item reveal">
+              <div>
+                <h3>What is the signal frequency?</h3>
+                <p>Pyroelectric detectors respond to changes in absorbed infrared energy. Modulation, chopping, pulse repetition, and signal frequency can influence the resulting output.</p>
+              </div>
+            </li>
+            <li class="question-item reveal">
+              <div>
+                <h3>What environmental conditions must the system handle?</h3>
+                <p>Evaluate operating temperature, thermal changes, vibration, electromagnetic interference, mounting, and optical exposure.</p>
+              </div>
+            </li>
+            <li class="question-item reveal">
+              <div>
+                <h3>How will the detector integrate into your system?</h3>
+                <p>Consider available space, electronic interfaces, amplification, power requirements, mechanical packaging, and testing.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TECHNICAL RESOURCES ── -->
+    <section class="section" id="technical-resources" aria-labelledby="h-technical-resources">
+      <div class="container">
+        <div class="section-header">
+          <span class="kicker reveal">Technical Resources</span>
+          <h2 id="h-technical-resources" class="section-heading reveal reveal-delay-1">Learn Before You Specify</h2>
+          <p class="section-lede reveal reveal-delay-2">Explore technical information that can help your engineering team understand detector behavior, evaluate design trade-offs, and make informed component-selection decisions.</p>
+        </div>
+        <div class="resources-grid">
+          <article class="resource-card reveal reveal-delay-1">
+            <div class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>Introduction to Pyroelectric Infrared Detectors</h3>
+            <p>Understand the operating principles behind pyroelectric sensing and how infrared energy becomes an electrical signal.</p>
+          </article>
+          <article class="resource-card reveal reveal-delay-2">
+            <div class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>Choosing and Using Pyroelectric Detectors</h3>
+            <p>Learn which application and design parameters to consider when selecting a detector.</p>
+          </article>
+          <article class="resource-card reveal reveal-delay-3">
+            <div class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>The Influence of Detector Active Area on Sensitivity and Noise</h3>
+            <p>Understand how active-area selection can affect the balance between signal response and noise performance.</p>
+          </article>
+          <article class="resource-card reveal reveal-delay-4">
+            <div class="resource-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+            <h3>Detector Optical Filter Information</h3>
+            <p>Explore the role of optical filtering in matching detector response to application requirements.</p>
+          </article>
+        </div>
+        <div class="section-cta reveal">
+          <a href="#application-form" class="btn btn-outline">Explore Technical Notes</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ── APPLICATION FORM ── -->
     <section class="contact-section" id="application-form" aria-labelledby="h-application-form">
       <div class="container">
         <div class="contact-inner">
           <div class="contact-lede">
             <span class="kicker reveal">Get in Touch</span>
-            <h2 id="h-application-form" class="reveal reveal-delay-1">Discuss Your Application</h2>
+            <h2 id="h-application-form" class="reveal reveal-delay-1">Tell Us What Your System Needs to Detect.</h2>
             <div class="reveal reveal-delay-2">
               <p>Not sure which detector or sensing configuration fits your application? Start with the problem you are trying to solve.</p>
               <p>Share your application, target signal, operating environment, and integration requirements. Eltec's team can help evaluate the relevant sensing options.</p>
@@ -1736,39 +2217,130 @@
           </div>
 
           <div class="form-card reveal reveal-delay-2">
+            <h3 class="form-subhead">Application Enquiry Form</h3>
             <form id="application-form-el" novalidate>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="contact-name">Name <span aria-hidden="true">*</span></label>
-                  <input class="form-input" type="text" id="contact-name" name="name" placeholder="Your full name" autocomplete="name" required>
+                  <label class="form-label" for="contact-name">Full Name <span aria-hidden="true">*</span></label>
+                  <input class="form-input" type="text" id="contact-name" name="name" autocomplete="name" required>
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="contact-email">Email <span aria-hidden="true">*</span></label>
-                  <input class="form-input" type="email" id="contact-email" name="email" placeholder="you@company.com" autocomplete="email" required>
+                  <label class="form-label" for="contact-email">Business Email <span aria-hidden="true">*</span></label>
+                  <input class="form-input" type="email" id="contact-email" name="email" autocomplete="email" required>
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
-                  <label class="form-label" for="contact-phone">Phone</label>
-                  <input class="form-input" type="tel" id="contact-phone" name="phone" placeholder="+1 (555) 000-0000" autocomplete="tel">
+                  <label class="form-label" for="contact-company">Company Name</label>
+                  <input class="form-input" type="text" id="contact-company" name="company" autocomplete="organization">
                 </div>
                 <div class="form-group">
-                  <label class="form-label" for="contact-company">Company</label>
-                  <input class="form-input" type="text" id="contact-company" name="company" placeholder="Your organisation" autocomplete="organization">
+                  <label class="form-label" for="contact-title">Job Title</label>
+                  <input class="form-input" type="text" id="contact-title" name="job_title" autocomplete="organization-title">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-country">Country</label>
+                  <input class="form-input" type="text" id="contact-country" name="country" autocomplete="country-name">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-industry">Application or Industry</label>
+                  <input class="form-input" type="text" id="contact-industry" name="industry">
                 </div>
               </div>
               <div class="form-group">
-                <label class="form-label" for="contact-message">Application Description <span aria-hidden="true">*</span></label>
-                <textarea class="form-textarea" id="contact-message" name="message" placeholder="Describe your sensing application, detection or measurement challenge, and any specific requirements — optical, electronic, mechanical, or integration-related." required></textarea>
+                <label class="form-label" for="contact-message">What Are You Trying to Detect or Measure? <span aria-hidden="true">*</span></label>
+                <textarea class="form-textarea" id="contact-message" name="message" required></textarea>
               </div>
-              <p class="form-notice">Do not include confidential, proprietary, or export-controlled technical information. A general description is sufficient to start a productive discussion.</p>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-environment">Operating Environment</label>
+                  <input class="form-input" type="text" id="contact-environment" name="environment">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-current">Current Detector or Component, if applicable</label>
+                  <input class="form-input" type="text" id="contact-current" name="current_component">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contact-specs">Required Technical Specifications</label>
+                  <input class="form-input" type="text" id="contact-specs" name="specifications">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contact-stage">Project Stage</label>
+                  <input class="form-input" type="text" id="contact-stage" name="project_stage">
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-additional">Additional Technical Requirements</label>
+                <textarea class="form-textarea" id="contact-additional" name="additional"></textarea>
+              </div>
+              <p class="form-notice">Please do not include confidential or export-controlled technical information in this form.</p>
               <div class="form-submit">
-                <button type="submit" class="btn btn-primary" id="form-submit-btn">Discuss Your Application</button>
+                <button type="submit" class="btn btn-primary" id="form-submit-btn">Discuss My Application</button>
               </div>
               <div class="form-message" id="form-message" role="alert"></div>
             </form>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ── -->
+    <section class="section section-alt" id="faq" aria-labelledby="h-faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div>
+            <span class="kicker reveal">FAQ</span>
+            <h2 id="h-faq" class="section-heading reveal reveal-delay-1">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list reveal reveal-delay-2">
+            <details class="faq-item" open>
+              <summary>What is a pyroelectric infrared detector?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>A pyroelectric infrared detector uses a pyroelectric material to generate an electrical response when its temperature changes due to absorbed infrared energy. It is commonly used in applications involving changing, modulated, chopped, or pulsed infrared signals.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How do I choose the right infrared detector?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>Selection depends on the target signal, wavelength, signal frequency, required sensitivity, noise, optical filter, operating environment, electronics, and physical integration requirements.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can Eltec support custom OEM sensing requirements?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>Yes. Eltec offers custom IR sensing subassemblies and can evaluate detector configuration, filtering, electronics, mechanical integration, and environmental requirements for suitable applications.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What industries use Eltec's sensing technology?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>Applications include industrial gas monitoring, medical gas instrumentation, flame detection, security and surveillance, industrial automation, laser measurement, and transportation monitoring.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Are pyroelectric detectors suitable for gas detection?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>They can be used in infrared gas-analysis systems when the detector, optical filter, gas absorption characteristics, and measurement architecture are appropriately matched to the target gas and application.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does Eltec manufacture its products in the United States?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>Eltec's products are designed and manufactured in the USA, with the company serving OEM and industrial applications internationally.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I get help selecting a detector for an existing product?<span class="faq-toggle" aria-hidden="true"></span></summary>
+              <p>Yes. Provide the current detector model, application requirements, operating conditions, and any available technical specifications to help assess suitable options.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FINAL CTA ── -->
+    <section class="section section-deep" id="final-cta" aria-labelledby="h-final-cta">
+      <div class="container">
+        <h2 id="h-final-cta" class="reveal">Your Sensing Challenge Deserves an Engineering-Led Solution.</h2>
+        <p class="section-lede reveal reveal-delay-1">From detector selection to custom infrared sensing assemblies, Eltec Instruments helps OEMs evaluate the technology behind their next sensing system.</p>
+        <p class="final-lead reveal reveal-delay-2">Let's start with your application.</p>
+        <div class="final-actions reveal reveal-delay-3">
+          <a href="#application-form" class="btn btn-primary">Discuss Your Application</a>
+          <a href="#products-overview" class="btn btn-ghost-white">Browse Products</a>
+        </div>
+        <p class="final-tagline reveal">Eltec Instruments | Precision Infrared Sensing | Engineered in the USA</p>
       </div>
     </section>
 
@@ -1832,15 +2404,31 @@
 
         var name = (document.getElementById('contact-name') || {}).value || '';
         var email = (document.getElementById('contact-email') || {}).value || '';
-        var phone = (document.getElementById('contact-phone') || {}).value || '';
         var company = (document.getElementById('contact-company') || {}).value || '';
-        var message = (document.getElementById('contact-message') || {}).value || '';
+        var detect = (document.getElementById('contact-message') || {}).value || '';
 
-        if (!name.trim() || !email.trim() || !message.trim()) {
+        if (!name.trim() || !email.trim() || !detect.trim()) {
           msgEl.className = 'form-message error';
-          msgEl.textContent = 'Please fill in your name, email, and application description.';
+          msgEl.textContent = 'Please fill in your full name, business email, and what you are trying to detect or measure.';
           return;
         }
+
+        // The leads API takes a single message field, so the extra enquiry fields are appended to it
+        var extraFields = [
+          ['Job Title', 'contact-title'],
+          ['Country', 'contact-country'],
+          ['Application or Industry', 'contact-industry'],
+          ['Operating Environment', 'contact-environment'],
+          ['Current Detector or Component', 'contact-current'],
+          ['Required Technical Specifications', 'contact-specs'],
+          ['Project Stage', 'contact-stage'],
+          ['Additional Technical Requirements', 'contact-additional']
+        ];
+        var message = 'What Are You Trying to Detect or Measure?\n' + detect.trim();
+        extraFields.forEach(function (f) {
+          var v = ((document.getElementById(f[1]) || {}).value || '').trim();
+          if (v) message += '\n\n' + f[0] + ':\n' + v;
+        });
 
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending…';
@@ -1854,7 +2442,6 @@
             projectId: PROJECT_ID,
             name: name,
             email: email,
-            phone: phone,
             company: company,
             message: message
           })
@@ -1875,13 +2462,13 @@
             msgEl.textContent = errMsg;
           }
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Discuss Your Application';
+          submitBtn.textContent = 'Discuss My Application';
         })
         .catch(function () {
           msgEl.className = 'form-message error';
           msgEl.textContent = 'Could not send your enquiry. Please email us directly at jrusso@eltecinstruments.com.';
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Discuss Your Application';
+          submitBtn.textContent = 'Discuss My Application';
         });
       });
 
