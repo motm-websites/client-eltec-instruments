@@ -1,0 +1,389 @@
+<nav id="nav">
+  <style>
+    #nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid #e8edf5;
+      box-shadow: 0 4px 20px rgba(13, 27, 62, 0.05);
+      font-family: var(--font-body, 'Inter', system-ui, sans-serif);
+      transition: box-shadow 0.3s ease;
+    }
+
+    #nav.scrolled {
+      box-shadow: 0 6px 25px rgba(13, 27, 62, 0.1);
+    }
+
+    #nav-inner {
+      max-width: 1320px;
+      height: 88px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    /* Logo */
+    #nav-logo-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    #nav-logo-wrap img {
+      display: block;
+      width: 190px;
+      height: 70px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    /* Desktop navigation */
+    #nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+
+    #nav-links a {
+      display: block;
+      padding: 11px 12px;
+      border-radius: 6px;
+      color: #26344d;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    #nav-links a:hover {
+      color: #1e419c;
+      background: #f0f4fc;
+    }
+
+    /* CTA */
+    #nav-cta {
+      flex-shrink: 0;
+    }
+
+    #nav-cta a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      background: #1e419c;
+      color: #fff;
+      border: 1px solid #1e419c;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    #nav-cta a:hover {
+      background: #ed1b44;
+      border-color: #ed1b44;
+      transform: translateY(-2px);
+    }
+
+    /* Mobile menu button */
+    #nav-hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      background: #f0f4fc;
+      border: 1px solid #e0e7f3;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    #nav-hamburger span {
+      display: block;
+      width: 21px;
+      height: 2px;
+      background: #1e419c;
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    #nav-hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    #nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    #nav-hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile dropdown */
+    #nav-mobile-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 14px 24px 22px;
+      background: #fff;
+      border-top: 1px solid #edf0f6;
+      box-shadow: 0 12px 25px rgba(13, 27, 62, 0.1);
+    }
+
+    #nav-mobile-menu.open {
+      display: block;
+    }
+
+    #nav-mobile-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    #nav-mobile-links a {
+      display: block;
+      padding: 14px 8px;
+      border-bottom: 1px solid #edf0f6;
+      color: #26344d;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    #nav-mobile-links a:hover {
+      color: #1e419c;
+    }
+
+    #nav-mobile-cta {
+      margin-top: 18px;
+    }
+
+    #nav-mobile-cta a {
+      display: block;
+      padding: 14px 20px;
+      background: #1e419c;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    #nav-mobile-cta a:hover {
+      background: #ed1b44;
+    }
+
+    /* Tablet and mobile */
+    @media (max-width: 1100px) {
+      #nav-inner {
+        gap: 18px;
+      }
+
+      #nav-logo-wrap img {
+        width: 165px;
+        height: 64px;
+      }
+
+      #nav-links {
+        gap: 0;
+      }
+
+      #nav-links a {
+        padding: 10px 8px;
+        font-size: 12px;
+      }
+
+      #nav-cta a {
+        padding: 12px 14px;
+        font-size: 12px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      #nav-inner {
+        height: 78px;
+        padding: 0 24px;
+      }
+
+      #nav-links,
+      #nav-cta {
+        display: none;
+      }
+
+      #nav-hamburger {
+        display: flex;
+      }
+
+      #nav-logo-wrap img {
+        width: 175px;
+        height: 64px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      #nav-inner {
+        height: 72px;
+        padding: 0 16px;
+      }
+
+      #nav-logo-wrap img {
+        width: 150px;
+        height: 58px;
+      }
+
+      #nav-mobile-menu {
+        padding: 12px 18px 20px;
+      }
+    }
+  </style>
+
+  <div id="nav-inner">
+    <a id="nav-logo-wrap" href="/" aria-label="Eltec Instruments home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/eltec-instruments.png"
+        alt="Eltec Instruments"
+      />
+    </a>
+
+    <ul id="nav-links">
+      <li><a href="#who-we-serve">Who We Serve</a></li>
+      <li><a href="#pain-points">Challenges</a></li>
+      <li><a href="#products-overview">Products</a></li>
+      <li><a href="#custom-solutions">Custom Solutions</a></li>
+      <li><a href="#why-eltec">Why Eltec</a></li>
+    </ul>
+
+    <div id="nav-cta">
+      <a href="#application-form">Discuss Your Application</a>
+    </div>
+
+    <button
+      id="nav-hamburger"
+      type="button"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="nav-mobile-menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <div id="nav-mobile-menu">
+    <ul id="nav-mobile-links">
+      <li><a href="#who-we-serve">Who We Serve</a></li>
+      <li><a href="#pain-points">Challenges</a></li>
+      <li><a href="#products-overview">Products</a></li>
+      <li><a href="#custom-solutions">Custom Solutions</a></li>
+      <li><a href="#why-eltec">Why Eltec</a></li>
+    </ul>
+
+    <div id="nav-mobile-cta">
+      <a href="#application-form">Discuss Your Application</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const nav = document.getElementById('nav');
+      const hamburger = document.getElementById('nav-hamburger');
+      const mobileMenu = document.getElementById('nav-mobile-menu');
+
+      if (!nav || !hamburger || !mobileMenu) return;
+
+      function updateNav() {
+        nav.classList.toggle('scrolled', window.scrollY > 20);
+      }
+
+      updateNav();
+      window.addEventListener('scroll', updateNav, { passive: true });
+
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+
+      hamburger.addEventListener('click', function () {
+        const isOpen = mobileMenu.classList.toggle('open');
+        hamburger.classList.toggle('open', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      mobileMenu.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          const target = document.querySelector(
+            this.getAttribute('href')
+          );
+
+          closeMenu();
+
+          if (target) {
+            event.preventDefault();
+            const navHeight = nav.offsetHeight;
+            const top =
+              target.getBoundingClientRect().top +
+              window.scrollY -
+              navHeight -
+              16;
+
+            window.scrollTo({
+              top: top,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      document.querySelectorAll(
+        '#nav-links a[href^="#"], #nav-cta a[href^="#"]'
+      ).forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          const target = document.querySelector(
+            this.getAttribute('href')
+          );
+
+          if (target) {
+            event.preventDefault();
+            const top =
+              target.getBoundingClientRect().top +
+              window.scrollY -
+              nav.offsetHeight -
+              16;
+
+            window.scrollTo({
+              top: top,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 900) closeMenu();
+      });
+    })();
+  </script>
+</nav>
