@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Static sitemap for https://eltecinstrument.com
+  When a new landing page is published, add one <url> entry per indexable page:
+  absolute https URL, the canonical form only (no /index.html, no noindex pages),
+  and set <lastmod> to the date that page's content last changed (YYYY-MM-DD).
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://eltecinstruments.com/</loc>
+    <loc>https://eltecinstrument.com/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

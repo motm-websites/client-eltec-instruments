@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Source fragments stamped into pages at deploy time; not pages themselves
+Disallow: /partials/
 
-Sitemap: https://eltecinstruments.com/sitemap.xml
+Sitemap: https://eltecinstrument.com/sitemap.xml
